@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -644,10 +645,9 @@ link.addEventListener("click", function(e) {
     path.classList.add("line");
 
     const maxVal = Math.max(...values);
-    const chartHeight = chart.clientHeight;
+    const chartHeight = 240 * Math.min(1, chart.clientHeight / 260);
 
-    const barWidth = 18;
-    const step = (chart.offsetWidth - barWidth) / (values.length - 1);
+    const step = chart.offsetWidth / (values.length - 1);
 
     const scaleY = (val) => (val / maxVal) * chartHeight;
 
@@ -667,7 +667,7 @@ link.addEventListener("click", function(e) {
 
         bars.appendChild(bar);
 
-        const x = barWidth / 2 + i * step;
+        const x = i * step;
         const y = chartHeight - h;
 
         points.push({ x, y });
